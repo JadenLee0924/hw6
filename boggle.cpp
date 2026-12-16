@@ -95,5 +95,35 @@ bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
 //add your solution here!
+// Walked off the board: nothing longer to find this way
+	if(r >= board.size() || c >= board.size())
+	{
+		return false;
+	}
+
+	// Add this square's letter to the word we are building
+	word += board[r][c];
+
+	// Only keep going if the word can still grow into a longer word (backtracking)
+	bool foundLonger = false;
+	if(prefix.find(word) != prefix.end())
+	{
+		foundLonger = boggleHelper(dict, prefix, board, word, result, r + dr, c + dc, dr, dc);
+	}
+
+	// A longer word further along was already added, so skip this shorter one
+	if(foundLonger)
+	{
+		return true;
+	}
+
+	// Nothing longer ahead: add this word if it is a real word
+	if(dict.find(word) != dict.end())
+	{
+		result.insert(word);
+		return true;
+	}
+
+	return false;
 
 }
